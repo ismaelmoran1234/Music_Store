@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Store - Compra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#9835;</span>
+        <span>Music Store</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Inicio</a></li>
+        <li><a href="instrumentos.html" class="active">Instrumentos</a></li>
+        <li><a href="categorias.html" class="">Categorías</a></li>
+        <li><a href="opiniones.html" class="">Opiniones</a></li>
+        <li><a href="calificaciones.html" class="">Calificaciones</a></li>
+        <li><a href="contacto.html" class="">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page-title">Formulario de Compra</h1>
+    <p class="page-subtitle">Completa los datos para finalizar tu pedido.</p>
+    <form class="form" action="compra-realizada.html" method="get">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required />
+        </div>
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="instrumento">Instrumento</label>
+          <select id="instrumento" name="instrumento" required>
+            <option value="Guitarra">Guitarra</option>
+            <option value="Piano">Piano</option>
+            <option value="Batería">Batería</option>
+            <option value="Violín">Violín</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Saxofón">Saxofón</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" name="cantidad" min="1" value="1" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="pago">Método de pago</label>
+        <select id="pago" name="pago" required>
+          <option value="Tarjeta de crédito">Tarjeta de crédito</option>
+          <option value="Tarjeta de débito">Tarjeta de débito</option>
+          <option value="PayPal">PayPal</option>
+          <option value="Transferencia bancaria">Transferencia bancaria</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="comentarios">Comentarios adicionales</label>
+        <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-large">Confirmar Compra</button>
+    </form>
+  </main>
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h4>&#9835; Music Store</h4>
+        <p>Tu pasión por la música, nuestro compromiso.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>contacto@musicstore.com</p>
+        <p>+1 (555) 123-4567</p>
+      </div>
+      <div>
+        <h4>Redes Sociales</h4>
+        <div class="socials">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">ig</a>
+          <a href="#" title="Twitter">t</a>
+          <a href="#" title="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Music Store. Todos los derechos reservados.</div>
+  </footer>
+</body>
+</html>

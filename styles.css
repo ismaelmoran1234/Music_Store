@@ -1,0 +1,504 @@
+/* ============================================
+   Music Store - Hoja de estilos global
+   Diseño oscuro, moderno y responsivo
+   ============================================ */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0d0d12;
+  --bg-alt: #15151d;
+  --surface: #1c1c27;
+  --surface-2: #24243300;
+  --text: #f1f1f5;
+  --muted: #9a9aae;
+  --accent: #ff2e63;
+  --accent-2: #08d9d6;
+  --border: #2a2a3a;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================
+   Encabezado y navegación
+   ============================================ */
+.header {
+  background: linear-gradient(180deg, #15151f 0%, #0d0d12 100%);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(255, 46, 99, 0.6));
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ============================================
+   Contenido principal
+   ============================================ */
+main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.page-title {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-subtitle {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* ============================================
+   Hero / Banner principal
+   ============================================ */
+.hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 5rem 2rem;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(13, 13, 18, 0.85), rgba(255, 46, 99, 0.35)),
+    url("https://images.unsplash.com/photo-1511735111819-9a3f7709049c?auto=format&fit=crop&w=1600&q=80")
+      center/cover no-repeat;
+  box-shadow: var(--shadow);
+  margin-bottom: 3rem;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: #e6e6ee;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+/* ============================================
+   Botones
+   ============================================ */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-align: center;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), #ff5e87);
+  color: #fff;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 46, 99, 0.4);
+  color: #fff;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--accent-2);
+  border: 2px solid var(--accent-2);
+}
+.btn-secondary:hover {
+  background: var(--accent-2);
+  color: #0d0d12;
+}
+.btn-block {
+  display: block;
+  width: 100%;
+}
+.btn-large {
+  padding: 1.1rem 2.4rem;
+  font-size: 1.15rem;
+}
+
+/* ============================================
+   Secciones de tarjetas (productos / categorías)
+   ============================================ */
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent);
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+.card-body h3 {
+  font-size: 1.25rem;
+}
+.card-body p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  flex: 1;
+}
+.price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+/* ============================================
+   Opiniones
+   ============================================ */
+.review {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+.review:hover {
+  transform: translateX(4px);
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.review-name {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+.review-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   Calificaciones
+   ============================================ */
+.rating-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+.rating-card:hover {
+  transform: scale(1.03);
+  border-color: var(--accent);
+}
+.stars {
+  font-size: 2rem;
+  color: gold;
+  letter-spacing: 4px;
+  margin: 0.5rem 0;
+}
+.rating-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.rating-percent {
+  color: var(--accent-2);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.stat {
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-label {
+  color: var(--muted);
+}
+
+/* ============================================
+   Formularios
+   ============================================ */
+.form {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.form-group {
+  margin-bottom: 1.2rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 46, 99, 0.2);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Página de confirmación de compra
+   ============================================ */
+.success {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.success h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+.success-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  text-align: left;
+}
+.summary h3 {
+  margin-bottom: 1rem;
+  color: var(--accent-2);
+}
+.summary ul {
+  list-style: none;
+}
+.summary li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.summary li:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
+   Pie de página
+   ============================================ */
+.footer {
+  background: #0a0a10;
+  border-top: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+  color: var(--muted);
+}
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+.footer h4 {
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.socials a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border-radius: 50%;
+  color: var(--text);
+  transition: background 0.2s, transform 0.2s;
+}
+.socials a:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Responsivo
+   ============================================ */
+@media (max-width: 700px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero {
+    padding: 3rem 1rem;
+  }
+}
